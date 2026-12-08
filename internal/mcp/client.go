@@ -453,7 +453,7 @@ type ProfileSummary struct {
 
 type ListProfilesOutput struct {
 	Count    int              `json:"count"`
-	Profiles []ProfileSummary `json:"profile"`
+	Profiles []ProfileSummary `json:"profiles"`
 }
 
 func (c *Client) ListProfiles(ctx context.Context, _ *mcp.CallToolRequest, in ListProfilesInput) (*mcp.CallToolResult, ListProfilesOutput, error) {
