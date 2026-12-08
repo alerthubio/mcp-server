@@ -3,9 +3,36 @@
 [![Release](https://img.shields.io/github/v/release/alerthubio/mcp-server?style=flat-square)](https://github.com/alerthubio/mcp-server/releases)
 [![Go Version](https://img.shields.io/github/go-mod/go-version/alerthubio/mcp-server?style=flat-square)](https://go.dev/)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.alerthubio%2Fmcp--server-7b2cbf?style=flat-square)](https://registry.modelcontextprotocol.io)
+[![Hosted Endpoint](https://img.shields.io/badge/Streamable_HTTP-alerthub.io%2Fmcp-06b6d4?style=flat-square)](https://alerthub.io/guides/mcp-server-ai-agents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
 Official [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server for **[AlertHub](https://alerthub.io)** — enabling AI coding agents and assistants (Claude Code, Claude Desktop, Cursor, Windsurf, and Cline) to dispatch real-time multi-channel notifications, schedule reminders, and inspect recent events directly from your workflow.
+
+---
+
+## Quickstart: Hosted Streamable HTTP (Zero Install)
+
+### Claude Code (CLI)
+```bash
+claude mcp add --transport http alerthub [https://alerthub.io/mcp](https://alerthub.io/mcp)
+```
+Start `claude`, run `/mcp`, select **alerthub → Authenticate**, and approve access in your browser.
+
+### MCP Client JSON (`mcp.json`)
+For MCP clients that support remote Streamable HTTP servers with OAuth 2.1 discovery:
+
+```json
+{
+  "mcpServers": {
+    "alerthub": {
+      "type": "http",
+      "url": "[https://alerthub.io/mcp](https://alerthub.io/mcp)"
+    }
+  }
+}
+```
+
+> **Note:** If you use the hosted `https://alerthub.io/mcp` endpoint, you can skip the binary installation below.
 
 ---
 
@@ -178,6 +205,7 @@ Once connected, try asking your AI assistant:
 
 ## Security & Guardrails
 
+- **OAuth 2.1 + PKCE (`https://alerthub.io/mcp`):** Uses `S256` code challenges, RFC 7591 Dynamic Client Registration, short-lived RS256 Bearer JWTs (`aud: "https://alerthub.io/mcp"`), and token revocation.
 - **Credential Isolation:** `ALERTHUB_USER_ID` and `ALERTHUB_API_KEY` are read strictly from process environment variables and are never exposed in MCP tool input schemas or logged to `stderr`.
 - **Anti-Spam Burst Protection:** An in-memory rate limiter caps outbound dispatches at **5 calls per 60 seconds** to protect against runaway agent loops or prompt injection abuse.
 - **Strict `stdio` Framing:** All diagnostic logs write exclusively to `stderr`, keeping `stdout` strictly reserved for JSON-RPC 2.0 messages.
