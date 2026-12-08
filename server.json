@@ -4,7 +4,7 @@
   "title": "AlertHub",
   "description": "Send instant and scheduled multi-channel alerts to Push, Slack, Telegram, WhatsApp, and Email.",
   "websiteUrl": "https://alerthub.io/docs",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "repository": {
     "url": "https://github.com/alerthubio/mcp-server",
     "source": "github"
@@ -30,6 +30,12 @@
           "isSecret": true
         }
       ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://alerthub.io/mcp"
     }
   ]
 }
